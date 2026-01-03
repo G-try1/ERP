@@ -1,0 +1,18 @@
+<odoo>
+    <menuitem id="menu_club_root" name="Clubs Étudiants"/>
+
+    <menuitem id="menu_club"
+              name="Clubs"
+              parent="menu_club_root"
+              action="action_club"/>
+
+    <menuitem id="menu_membre"
+              name="Membres"
+              parent="menu_club_root"
+              action="action_membre"/>
+
+    <menuitem id="menu_activite"
+              name="Activités"
+              parent="menu_club_root"
+              action="action_activite"/>
+</odoo>

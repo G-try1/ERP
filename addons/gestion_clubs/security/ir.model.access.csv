@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_club_etudiant,access_club_etudiant,model_club_etudiant,,1,1,1,1
+access_club_membre,access_club_membre,model_club_membre,,1,1,1,1
+access_club_activite,access_club_activite,model_club_activite,,1,1,1,1

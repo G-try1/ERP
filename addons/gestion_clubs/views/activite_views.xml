@@ -1,0 +1,54 @@
+<odoo>
+    <record id="view_activite_form" model="ir.ui.view">
+        <field name="name">club.activite.form</field>
+        <field name="model">club.activite</field>
+        <field name="arch" type="xml">
+            <form string="Activité">
+                <sheet>
+                    <group>
+                        <field name="name" placeholder="Ex : Journée d'intégration"/>
+                        <field name="date"/>
+                        <field name="lieu" placeholder="Salle, amphi, campus…"/>
+                        <field name="club_id"/>
+                        <field name="state"/>
+                        <field name="auto_status" readonly="1"/>
+                        <field name="description"/>
+                    </group>
+
+                    <footer>
+                        <button name="action_terminer"
+                                type="object"
+                                string="Marquer comme terminée"
+                                class="btn-primary"
+                                attrs="{'invisible': [('state','=','terminee')]}"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_activite_tree" model="ir.ui.view">
+        <field name="name">club.activite.tree</field>
+        <field name="model">club.activite</field>
+        <field name="arch" type="xml">
+            <tree
+                decoration-success="auto_status == 'terminee'"
+                decoration-danger="auto_status == 'en_retard'"
+                decoration-info="auto_status == 'a_venir'">
+
+                <field name="name"/>
+                <field name="date"/>
+                <field name="lieu"/>
+                <field name="club_id"/>
+                <field name="state"/>
+                <field name="auto_status"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_activite" model="ir.actions.act_window">
+        <field name="name">Activités</field>
+        <field name="res_model">club.activite</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>
